@@ -57,6 +57,7 @@ kotlin {
                 // RNCryptor KMP implementation - cryptography library
                 implementation(libs.cryptography.core)
                 implementation(libs.cryptography.provider)
+                implementation(libs.kotlincrypto.blake2)
             }
         }
 
