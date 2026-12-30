@@ -105,15 +105,14 @@ fun String.hexToByteArray(): ByteArray {
 object TestVectorParser {
 
     /**
-     * Reads a test vector file from resources.
+     * Reads an embedded test vector file (see TestVectorFiles.kt).
      */
     private fun readResourceFile(resourcePath: String): List<String> {
-        // Use TestVectorParser class reference instead of javaClass for cross-platform compatibility
-        val content = TestVectorParser::class.java.getResourceAsStream(resourcePath)
-            ?.bufferedReader()
-            ?.readText()
-            ?: throw IllegalArgumentException("Resource not found: $resourcePath")
-
+        val content = when (resourcePath) {
+            "/kdf-v3" -> KDF_V3_VECTORS
+            "/password-v3" -> PASSWORD_V3_VECTORS
+            else -> throw IllegalArgumentException("Resource not found: $resourcePath")
+        }
         return content.lines()
     }
 
